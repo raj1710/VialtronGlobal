@@ -38,8 +38,8 @@ export default function BlogDetail() {
     );
   }
 
-  const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString('en-US', {
+  const formatDate = (date: string | Date) => {
+    return new Date(date).toLocaleDateString('en-US', {
       year: 'numeric',
       month: 'long',
       day: 'numeric'
@@ -54,7 +54,7 @@ export default function BlogDetail() {
         title={`${blog.title} | Vialtron Blog`}
         description={blog.excerpt || blog.content.substring(0, 160)}
         keywords="trade insights, import export, international trade, shipping, logistics"
-        ogImage={blog.imageUrl}
+        ogImage={blog.imageUrl || undefined}
       />
 
       {/* Article Header */}

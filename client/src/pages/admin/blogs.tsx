@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -130,7 +130,7 @@ export default function AdminBlogs() {
   const titleValue = form.watch("title");
   const slugValue = form.watch("slug");
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (titleValue && (!slugValue || !editingBlog)) {
       form.setValue("slug", generateSlug(titleValue));
     }

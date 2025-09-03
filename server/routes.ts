@@ -3,6 +3,7 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
+import cookieParser from "cookie-parser";
 import { insertUserSchema, insertBannerSchema, insertServiceSchema, insertBlogSchema, insertTestimonialSchema } from "@shared/schema";
 
 const JWT_SECRET = process.env.JWT_SECRET || "vialtron-secret-key";
@@ -26,7 +27,7 @@ const authenticateToken = async (req: any, res: any, next: any) => {
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Enable cookie parsing
-  app.use(require('cookie-parser')());
+  app.use(cookieParser());
 
   // Auth Routes
   app.post("/api/auth/login", async (req, res) => {
